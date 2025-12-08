@@ -9,15 +9,15 @@ spec:
   ports:
   # TODO 1: Configure the service port to 80
   # Hint: This is the port other services will use to connect
-  - port: ___
+  - port: 80
     # TODO 2: Configure the target port to match the container port
     # Hint: The container exposes port 5001
-    targetPort: ___
+    targetPort: 5001
     # TODO 3: Configure the NodePort to 30501
     # Hint: This is the external port for accessing the service
-    nodePort: ___
+    nodePort: 30501
     name: http
   # TODO 4: Configure the selector to match the deployment labels
   # Hint: Use app: model-serving
   selector:
-    ___: ___
+    app: model-serving
