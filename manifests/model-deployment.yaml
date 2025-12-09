@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-serving
+  labels:
+    app: model-serving
+spec:
+  # TODO 1: Set the number of replicas to 2
+  # Hint: This controls how many pods will run simultaneously
+  replicas: 2
+  selector:
+    matchLabels:
+      app: model-serving
+  template:
+    metadata:
+      labels:
+        app: model-serving
+    spec:
+      containers:
+      - name: model-server
+        # TODO 2: Specify the Docker image you built earlier
+        # Hint: Use camp-fitbitz-serve:v1
+        image: camp-fitbitz-serve:v1
+        imagePullPolicy: Never # Skips pulling image from docker.io and uses local image saved
+        ports:
+        # TODO 3: Specify the container port
+        # Hint: The Dockerfile exposes port 5001
+        - containerPort: 5001
+          name: http
+        env:
+        # TODO 4: Set MLFLOW_TRACKING_URI to point to the MLflow service
+        # Hint: Use the service name mlflow-service on port 5000
+        - name: MLFLOW_TRACKING_URI
+          value: "http://mlflow-service:5000"
+        # TODO 5: Set MLFLOW_S3_ENDPOINT_URL to point to the MinIO service
+        # Hint: Use the service name minio-service on port 9000
+        - name: MLFLOW_S3_ENDPOINT_URL
+          value: "http://minio-service:9000"
+        - name: AWS_ACCESS_KEY_ID
+          value: "minioadmin"
+        - name: AWS_SECRET_ACCESS_KEY
+          value: "minioadmin"
+        # TODO 6: Configure readiness probe to check the /health endpoint
+        # Hint: Use httpGet with path /health and port 5001
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5001
+          initialDelaySeconds: 30
+          periodSeconds: 10

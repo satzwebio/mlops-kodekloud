@@ -1,0 +1,10 @@
+name: Camp-Fitbitz
+conda_env: conda.yaml
+entry_points:
+  main:
+    parameters:
+      data_path: {type: str, default: "fitness_data.csv"}
+      n_estimators: {type: int, default: 100}
+      contamination: {type: float, default: 0.05}
+      random_state: {type: int, default: 42}
+    command: "python train.py --data-path {data_path} --n-estimators {n_estimators} --contamination {contamination} --random-state {random_state}"

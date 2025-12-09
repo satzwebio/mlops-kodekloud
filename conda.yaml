@@ -1,0 +1,11 @@
+name: camp-fitbitz-env
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.12
+  - scikit-learn
+  - pandas
+  - mlflow
+  - joblib
+  - boto3
